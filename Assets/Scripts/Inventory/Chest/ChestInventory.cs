@@ -45,9 +45,8 @@ public class ChestInventory : Inventory
     }
     private float CalculateValueQuality()
     {
-        int valueSum = 0;
+        int valueSum = GetTotalValue();
         float ret;
-        foreach (Item currItem in items) valueSum += (currItem.amount * currItem.value);
 
         float percentToTarget = Mathf.Clamp(Mathf.Abs(valueTarget - valueSum) / (float)valueTarget, 0.0f, 1.0f);
         // Overfilling has 50% less penalty to score

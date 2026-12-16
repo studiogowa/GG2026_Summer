@@ -113,7 +113,7 @@ public class Inventory : MonoBehaviour
     public int GetTotalValue()
     {
         int totalValue = 0;
-        foreach (Item currItem in items) totalValue += currItem.value;
+        foreach (Item currItem in items) totalValue += currItem.value * currItem.amount;
 
         return totalValue;
     }

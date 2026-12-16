@@ -43,10 +43,6 @@ public class Storefront : MonoBehaviour
 
         if (GameManager.instance != null) exitButton.onClick.RemoveListener(GameManager.instance.StartGame);
     }
-    private void Start()
-    {
-        SubscribeFunctions();
-    }
     private void ToggleShop()
     {
         if (!isOpen) OpenShop();
