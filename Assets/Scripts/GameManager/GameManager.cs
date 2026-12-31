@@ -146,6 +146,37 @@ public class GameManager : MonoBehaviour
 
         yield break;
     }
+    /// <summary>
+    /// Tallies the number of Chests that are filled by the Player
+    /// </summary>
+    /// <returns>The number of non-empty Chests</returns>
+    public int GetChestsFilledCount()
+    {
+        int count = 0;
+        foreach (Transform currTransform in chestSpawner.chestCollection.transform)
+        {
+            if (currTransform.TryGetComponent<ChestInventory>(out ChestInventory currChestInventory) && !currChestInventory.IsEmpty()) count++;
+        }
+
+        return count;
+    }
+    /// <summary>
+    /// Calculates the mean average of the chest quality of all chests
+    /// </summary>
+    /// <returns>A percentage representing overall chest quality</returns>
+    public float CalculateChestQuality(int strategy)
+    {
+        float qualitySum = 0;
+        foreach (Transform currTransform in GameManager.instance.chestSpawner.chestCollection.transform)
+        {
+            if (currTransform.TryGetComponent<ChestInventory>(out ChestInventory currChestInventory))
+            {
+                qualitySum += currChestInventory.CalculateChestQuality(strategy);
+            }
+        }
+
+        return qualitySum / GameManager.instance.chestSpawner.chestSpawnCount;
+    }
     public bool DeterminePassOrFail(int score)
     {
         playerFunds.AddFunds(currShiftData.basePayout);

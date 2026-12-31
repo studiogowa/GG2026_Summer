@@ -75,6 +75,6 @@ public class HUD : GameUIComponent
     private void UpdateRoundTime()
     {
         if (!trackTime || GameManager.instance == null) return;
-        timerText.text = $"{Mathf.FloorToInt(GameManager.instance.gameTimeRemaining)}";
+        timerText.text = $"{Mathf.CeilToInt(GameManager.instance.gameTimeRemaining)}";
     }
 }

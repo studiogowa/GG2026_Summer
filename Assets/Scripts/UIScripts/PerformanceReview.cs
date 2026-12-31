@@ -122,7 +122,7 @@ public class PerformanceReview : GameUIComponent
             chestsFilledText.text = $"Chests Filled: {Random.Range(0, GameManager.instance.chestSpawner.chestsSpawned)}/ {GameManager.instance.chestSpawner.chestsSpawned}";
             yield return null;
         }
-        chestsFilledText.text = $"Chests Filled: {GetChestsFilledCount()}/ {GameManager.instance.chestSpawner.chestsSpawned}";
+        chestsFilledText.text = $"Chests Filled: {GameManager.instance.GetChestsFilledCount()}/ {GameManager.instance.chestSpawner.chestsSpawned}";
         yield return new WaitForSeconds(valueDisplayPause);
 
         // Determine Chest Quality
@@ -134,7 +134,7 @@ public class PerformanceReview : GameUIComponent
             chestQualityRatingText.text = $"Chest Quality: {Random.Range(0.0f, 100.0f):0}/ 100%";
             yield return null;
         }
-        int shiftScore = Mathf.RoundToInt(CalculateChestQuality(strategy));
+        int shiftScore = Mathf.RoundToInt(GameManager.instance.CalculateChestQuality(strategy));
         chestQualityRatingText.text = $"Chest Quality: {shiftScore}/ 100%";
         yield return new WaitForSeconds(valueDisplayPause);
 
@@ -169,38 +169,6 @@ public class PerformanceReview : GameUIComponent
 
         continueButton.gameObject.SetActive(isActive);
     }
-    /// <summary>
-    /// Tallies the number of Chests that are filled by the Player
-    /// </summary>
-    /// <returns>The number of non-empty Chests</returns>
-    public int GetChestsFilledCount()
-    {
-        int count = 0;
-        foreach (Transform currTransform in GameManager.instance.chestSpawner.chestCollection.transform)
-        {
-            if (currTransform.TryGetComponent<ChestInventory>(out ChestInventory currChestInventory) && !currChestInventory.IsEmpty()) count++;
-        }
-
-        return count;
-    }
-    /// <summary>
-    /// Calculates the mean average of the chest quality of all chests
-    /// </summary>
-    /// <returns>A percentage representing overall chest quality</returns>
-    public float CalculateChestQuality(int strategy)
-    {
-        float qualitySum = 0;
-        foreach (Transform currTransform in GameManager.instance.chestSpawner.chestCollection.transform)
-        {
-            if (currTransform.TryGetComponent<ChestInventory>(out ChestInventory currChestInventory))
-            {
-                qualitySum += currChestInventory.CalculateChestQuality(strategy);
-            }
-        }
-
-        return qualitySum/ GameManager.instance.chestSpawner.chestSpawnCount;
-    }
-
     private void ContinueGame()
     {
         CloseMenu();

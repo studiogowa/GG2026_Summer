@@ -1,8 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 public class PauseMenu : GameUIComponent
 {
     private Animator animator;
+    [SerializeField] TextMeshProUGUI timerText;
+    [SerializeField] TextMeshProUGUI stockedChestCounterText;
     protected override void Awake()
     {
         base.Awake();
@@ -29,6 +32,8 @@ public class PauseMenu : GameUIComponent
         //  PUT PAUSING SOUND EFFECT HERE
         //
 
+        UpdatePauseCounterText();
+
         isPaused = true;
         Time.timeScale = 0.0f;
         ui.hud.SetChildrenActive(false);
@@ -46,5 +51,13 @@ public class PauseMenu : GameUIComponent
         Time.timeScale = 1.0f;
         ui.hud.SetChildrenActive(true);
         animator.SetTrigger("Close");
+    }
+    private void UpdatePauseCounterText()
+    {
+        if (GameManager.instance != null)
+        {
+            timerText.text = $"{Mathf.FloorToInt(GameManager.instance.gameTimeRemaining / 60)}:{GameManager.instance.gameTimeRemaining % 60:00}";
+            stockedChestCounterText.text = $"{GameManager.instance.GetChestsFilledCount()}/ {GameManager.instance.chestSpawner.chestsSpawned} Chests Stocked";
+        }
     }
 }
