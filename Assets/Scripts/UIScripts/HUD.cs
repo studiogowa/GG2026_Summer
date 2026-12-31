@@ -4,6 +4,8 @@ public class HUD : GameUIComponent
 {
     [SerializeField] private TextMeshProUGUI gamestateText;
     [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private Animator bannerAnimator;
+    [SerializeField] private TextMeshProUGUI bannerText;
 
     private bool trackTime = false;
     private void OnEnable()
@@ -32,6 +34,10 @@ public class HUD : GameUIComponent
         GameManager.instance.gameEvents.dawnStarts += UpdateGameState;
         GameManager.instance.gameEvents.dayStarts += UpdateGameState;
         GameManager.instance.gameEvents.dayEnds += UpdateGameState;
+
+        GameManager.instance.gameEvents.duskStarts += ShowBanner;
+        GameManager.instance.gameEvents.dawnStarts += ShowBanner;
+        GameManager.instance.gameEvents.dayStarts += ShowBanner;
 
         GameManager.instance.gameEvents.duskStarts += StartTrackingTime;
         GameManager.instance.gameEvents.dawnStarts += StartTrackingTime;
@@ -76,5 +82,10 @@ public class HUD : GameUIComponent
     {
         if (!trackTime || GameManager.instance == null) return;
         timerText.text = $"{Mathf.CeilToInt(GameManager.instance.gameTimeRemaining)}";
+    }
+    private void ShowBanner()
+    {
+        bannerText.text = $"{GameManager.instance.gameState}";
+        bannerAnimator.SetTrigger("Activate");
     }
 }
