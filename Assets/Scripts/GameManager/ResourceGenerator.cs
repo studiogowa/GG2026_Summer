@@ -2,14 +2,14 @@ using UnityEngine;
 using System.Linq;
 public class ResourceGenerator : GameManagerComponent
 {
-    [SerializeField] private GameObject bodyPrefab;
+    [SerializeField] private GameObject[] bodyPrefabs;
     [SerializeField] private ItemPool bodyItemPool;
     public GameObject resourceCollection { get; private set; }
     private int resourceSpawnCount = 6;
     protected override void Awake()
     {
         base.Awake();
-        if (bodyPrefab == null) Debug.LogError("Reference the Body Prefab for Resource Generator!");
+        if (bodyPrefabs == null || bodyPrefabs.Length <= 0) Debug.LogError("Reference the Body Prefab for Resource Generator!");
         if (bodyItemPool == null) Debug.LogError("Include an Item pool for Lootable Bodies for Resource Generator!");
         if (resourceCollection == null)
         {
@@ -62,7 +62,7 @@ public class ResourceGenerator : GameManagerComponent
         int currResourceCount = 0;
         foreach (Vector3 spawnCoords in spawnPoints)
         {
-            GameObject body = Instantiate(bodyPrefab);
+            GameObject body = Instantiate(bodyPrefabs[Random.Range(0, bodyPrefabs.Length)]);
             body.transform.parent = resourceCollection.transform;
             body.transform.position = spawnCoords;
 
